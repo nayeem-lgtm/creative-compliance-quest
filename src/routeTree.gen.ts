@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TrainingProgramIndexRouteImport } from './routes/training.$program.index'
+import { Route as TrainingProgramStepRouteImport } from './routes/training.$program.$step'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrainingProgramIndexRoute = TrainingProgramIndexRouteImport.update({
+  id: '/training/$program/',
+  path: '/training/$program/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrainingProgramStepRoute = TrainingProgramStepRouteImport.update({
+  id: '/training/$program/$step',
+  path: '/training/$program/$step',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/training/$program/$step': typeof TrainingProgramStepRoute
+  '/training/$program/': typeof TrainingProgramIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/training/$program/$step': typeof TrainingProgramStepRoute
+  '/training/$program': typeof TrainingProgramIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/training/$program/$step': typeof TrainingProgramStepRoute
+  '/training/$program/': typeof TrainingProgramIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/training/$program/$step' | '/training/$program/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/training/$program/$step' | '/training/$program'
+  id: '__root__' | '/' | '/training/$program/$step' | '/training/$program/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TrainingProgramStepRoute: typeof TrainingProgramStepRoute
+  TrainingProgramIndexRoute: typeof TrainingProgramIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/training/$program/': {
+      id: '/training/$program/'
+      path: '/training/$program'
+      fullPath: '/training/$program/'
+      preLoaderRoute: typeof TrainingProgramIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/training/$program/$step': {
+      id: '/training/$program/$step'
+      path: '/training/$program/$step'
+      fullPath: '/training/$program/$step'
+      preLoaderRoute: typeof TrainingProgramStepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TrainingProgramStepRoute: TrainingProgramStepRoute,
+  TrainingProgramIndexRoute: TrainingProgramIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

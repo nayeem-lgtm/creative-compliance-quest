@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Training content
+
+- Each training program is a folder under `src/content/<program>/`: `steps/*.md` holds the source manual's text word for word, `steps.ts` the step order, `quizzes.ts` the questions per step, and `src/content/programs.ts` registers it. Why: wording must stay identical to the source document, so it lives apart from the screens.
+- Pictures from a manual are Lovable assets in `src/assets/sop/`, referenced in the step text by pointer name (`![caption](sop-fig-p10-1)`). Why: keeps binaries out of the repo.
+- Step gating and quiz grading are pure functions in `src/lib/training-progress.ts`, covered by `src/test/training.test.ts`; screens never re-implement them. Why: one tested place for the pass/unlock rule.
+- Progress is read only through `src/hooks/use-training-progress.ts`. Why: the storage behind it can change (browser now) without touching screens.
