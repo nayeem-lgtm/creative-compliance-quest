@@ -35,3 +35,4 @@ use the editor.
 - Pictures from a manual are Lovable assets in `src/assets/sop/`, referenced in the step text by pointer name (`![caption](sop-fig-p10-1)`). Why: keeps binaries out of the repo.
 - Step gating and quiz grading are pure functions in `src/lib/training-progress.ts`, covered by `src/test/training.test.ts`; screens never re-implement them. Why: one tested place for the pass/unlock rule.
 - Progress is read only through `src/hooks/use-training-progress.ts`. Why: the storage behind it can change (browser now) without touching screens.
+- Admin screens are routes under `/admin` (overview, program, step preview); employee screens are `/` and `/training/*`. The side menu picks the view from the path. Why: the two views stay separate so sign-in roles can later guard `/admin` alone.

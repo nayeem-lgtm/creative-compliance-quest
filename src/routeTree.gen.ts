@@ -10,12 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminProgramIndexRouteImport } from './routes/admin.$program.index'
+import { Route as AdminProgramStepRouteImport } from './routes/admin.$program.$step'
 import { Route as TrainingProgramIndexRouteImport } from './routes/training.$program.index'
 import { Route as TrainingProgramStepRouteImport } from './routes/training.$program.$step'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminProgramIndexRoute = AdminProgramIndexRouteImport.update({
+  id: '/admin/$program/',
+  path: '/admin/$program/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminProgramStepRoute = AdminProgramStepRouteImport.update({
+  id: '/admin/$program/$step',
+  path: '/admin/$program/$step',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrainingProgramIndexRoute = TrainingProgramIndexRouteImport.update({
@@ -31,31 +49,62 @@ const TrainingProgramStepRoute = TrainingProgramStepRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/$program/$step': typeof AdminProgramStepRoute
   '/training/$program/$step': typeof TrainingProgramStepRoute
+  '/admin/$program/': typeof AdminProgramIndexRoute
   '/training/$program/': typeof TrainingProgramIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminIndexRoute
+  '/admin/$program/$step': typeof AdminProgramStepRoute
   '/training/$program/$step': typeof TrainingProgramStepRoute
+  '/admin/$program': typeof AdminProgramIndexRoute
   '/training/$program': typeof TrainingProgramIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin/': typeof AdminIndexRoute
+  '/admin/$program/$step': typeof AdminProgramStepRoute
   '/training/$program/$step': typeof TrainingProgramStepRoute
+  '/admin/$program/': typeof AdminProgramIndexRoute
   '/training/$program/': typeof TrainingProgramIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/training/$program/$step' | '/training/$program/'
+  fullPaths:
+    | '/'
+    | '/admin/'
+    | '/admin/$program/$step'
+    | '/training/$program/$step'
+    | '/admin/$program/'
+    | '/training/$program/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/training/$program/$step' | '/training/$program'
-  id: '__root__' | '/' | '/training/$program/$step' | '/training/$program/'
+  to:
+    | '/'
+    | '/admin'
+    | '/admin/$program/$step'
+    | '/training/$program/$step'
+    | '/admin/$program'
+    | '/training/$program'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin/'
+    | '/admin/$program/$step'
+    | '/training/$program/$step'
+    | '/admin/$program/'
+    | '/training/$program/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminProgramStepRoute: typeof AdminProgramStepRoute
   TrainingProgramStepRoute: typeof TrainingProgramStepRoute
+  AdminProgramIndexRoute: typeof AdminProgramIndexRoute
   TrainingProgramIndexRoute: typeof TrainingProgramIndexRoute
 }
 
@@ -66,6 +115,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/$program/': {
+      id: '/admin/$program/'
+      path: '/admin/$program'
+      fullPath: '/admin/$program/'
+      preLoaderRoute: typeof AdminProgramIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/$program/$step': {
+      id: '/admin/$program/$step'
+      path: '/admin/$program/$step'
+      fullPath: '/admin/$program/$step'
+      preLoaderRoute: typeof AdminProgramStepRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/training/$program/': {
@@ -87,7 +157,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminProgramStepRoute: AdminProgramStepRoute,
   TrainingProgramStepRoute: TrainingProgramStepRoute,
+  AdminProgramIndexRoute: AdminProgramIndexRoute,
   TrainingProgramIndexRoute: TrainingProgramIndexRoute,
 }
 export const routeTree = rootRouteImport

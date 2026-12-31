@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { GraduationCap, Menu, ShieldCheck, X } from "lucide-react";
+import { GraduationCap, Menu, ShieldCheck, UserCog, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { programs } from "@/content/programs";
@@ -33,7 +33,18 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  const current = programs.find((p) => pathname.startsWith(`/training/${p.id}`));
+  const admin = pathname === "/admin" || pathname.startsWith("/admin/");
+  const home = admin ? "/admin" : "/";
+  const current = programs.find((p) =>
+    pathname.startsWith(admin ? `/admin/${p.id}` : `/training/${p.id}`),
+  );
+  const viewTab = (active: boolean) =>
+    cn(
+      "flex-1 rounded-md px-2 py-1.5 text-center text-xs font-semibold transition",
+      active
+        ? "bg-primary text-primary-foreground"
+        : "text-muted-foreground hover:text-foreground",
+    );
 
   return (
     <div className="flex min-h-screen w-full bg-background text-foreground">
@@ -64,16 +75,31 @@ export function AppShell({ children }: { children: ReactNode }) {
             <X className="h-5 w-5" />
           </button>
         </div>
+        <nav
+          aria-label="View"
+          className="mx-3 mb-2 flex gap-1 rounded-lg border border-sidebar-border p-1"
+        >
+          <Link to="/" className={viewTab(!admin)} aria-current={admin ? undefined : "true"}>
+            Employee view
+          </Link>
+          <Link to="/admin" className={viewTab(admin)} aria-current={admin ? "true" : undefined}>
+            Admin view
+          </Link>
+        </nav>
         <nav aria-label="Main" className="flex-1 space-y-1 overflow-y-auto px-3 py-2">
           <Link
-            to="/"
+            to={home}
             className={cn(
               navItem,
-              pathname === "/" && "bg-sidebar-accent text-sidebar-accent-foreground",
+              pathname === home && "bg-sidebar-accent text-sidebar-accent-foreground",
             )}
           >
-            <GraduationCap className="h-[18px] w-[18px]" />
-            Training &amp; Orientation
+            {admin ? (
+              <UserCog className="h-[18px] w-[18px]" />
+            ) : (
+              <GraduationCap className="h-[18px] w-[18px]" />
+            )}
+            {admin ? "Training admin" : "My training"}
           </Link>
           <p className="px-3 pb-1 pt-5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Departments
@@ -81,7 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           {programs.map((program) => (
             <Link
               key={program.id}
-              to="/training/$program"
+              to={admin ? "/admin/$program" : "/training/$program"}
               params={{ program: program.id }}
               className={cn(
                 navItem,
@@ -94,7 +120,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <p className="border-t border-sidebar-border px-5 py-4 text-xs leading-relaxed text-muted-foreground">
-          Progress is saved in this browser on this device.
+          {admin
+            ? "Admin view: every step is open and quiz answers are shown."
+            : "Progress is saved in this browser on this device."}
         </p>
       </aside>
 
@@ -114,7 +142,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             {current ? (
               <>
                 <Link
-                  to="/"
+                  to={home}
                   className="hidden text-muted-foreground hover:text-foreground sm:inline"
                 >
                   Training &amp; Orientation
