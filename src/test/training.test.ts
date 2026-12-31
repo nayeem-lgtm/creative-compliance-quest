@@ -33,11 +33,10 @@ describe("quiz grading", () => {
 });
 
 describe("creative compliance training", () => {
-  it("gives every step a quiz of 2 to 3 questions with a valid answer", () => {
+  it("gives every step exactly two quiz questions with a valid answer", () => {
     for (const step of steps) {
       const quiz = quizzes[step.id] ?? [];
-      expect(quiz.length, step.id).toBeGreaterThanOrEqual(2);
-      expect(quiz.length, step.id).toBeLessThanOrEqual(3);
+      expect(quiz.length, step.id).toBe(2);
       for (const question of quiz) {
         expect(question.options[question.answer], question.question).toBeDefined();
       }

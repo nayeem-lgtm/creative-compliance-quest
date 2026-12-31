@@ -6,7 +6,7 @@ const q = (question: string, options: string[], answer: number): QuizQuestion =>
   answer,
 });
 
-// Two or three questions per step, keyed by the step id in ./steps.ts.
+// Exactly two questions per step, keyed by the step id in ./steps.ts.
 // Every answer comes from the text of that step.
 export const quizzes: Record<string, QuizQuestion[]> = {
   introduction: [
@@ -30,16 +30,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       0,
     ),
-    q(
-      "An advertisement looks professional. What does the manual say about it?",
-      [
-        "A professional-looking advertisement can be approved without further checks",
-        "It only needs to be checked by the buyer",
-        "It may still contain information that makes it unsuitable for a particular campaign",
-        "It is automatically suitable for every campaign",
-      ],
-      2,
-    ),
   ],
   "business-model": [
     q(
@@ -57,16 +47,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       0,
     ),
-    q(
-      "What is the main consumer action in a Lead Generation campaign?",
-      [
-        "The consumer initiates a call",
-        "The consumer is connected through a transfer process",
-        "The consumer submits information through a lead form or other approved process",
-        "The consumer replies to an email",
-      ],
-      2,
-    ),
   ],
   "team-roles": [
     q(
@@ -78,16 +58,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       "Who is responsible for providing the original advertising materials and supporting information for the campaign?",
       ["The publisher", "The buyer", "The Compliance Manager", "QA / other internal teams"],
       0,
-    ),
-    q(
-      "For Lead Generation submissions, what does Compliance generally do with the internally reviewed materials?",
-      [
-        "Sends them straight back to the publisher as approved",
-        "Keeps them internal and never shares them",
-        "Hands them to QA for final approval",
-        "Forwards them to the buyer for feedback and approval",
-      ],
-      3,
     ),
   ],
   "approval-workflow": [
@@ -111,16 +81,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       2,
     ),
-    q(
-      "If submitted materials contain issues, what is the first thing to do?",
-      [
-        "Identify the exact problem",
-        "Forward them for buyer review",
-        "Reject the publisher",
-        "Approve and fix later",
-      ],
-      0,
-    ),
   ],
   "wovo-queue": [
     q(
@@ -142,16 +102,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "Merge them into one submission",
       ],
       1,
-    ),
-    q(
-      "Which list shows the common submission types?",
-      [
-        "Pay Per Call – Inbound, Pay Per Call – Transfer, Lead Generation",
-        "Meta, Google, Email",
-        "Open, Pending, Denied",
-        "Publisher, Buyer, AM",
-      ],
-      0,
     ),
   ],
   "campaign-verification": [
@@ -175,16 +125,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       0,
     ),
-    q(
-      "The ID, buyer, status or landing page does not match. What is the verification rule?",
-      [
-        "Approve and note the mismatch",
-        "Reject the publisher permanently",
-        "Ignore it if the creative looks fine",
-        "Hold the review and request clarification before approval",
-      ],
-      3,
-    ),
   ],
   "submission-triage": [
     q(
@@ -206,16 +146,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "Delete the submission",
       ],
       2,
-    ),
-    q(
-      "Which of these is the manual's example of useful feedback?",
-      [
-        "“Please provide the complete ad copy, the landing page URL, and the corresponding preview link so we can proceed with the review.”",
-        "“Materials are incomplete. Please update.”",
-        "“Rejected.”",
-        "“See previous notes.”",
-      ],
-      0,
     ),
   ],
   "submission-intake": [
@@ -239,11 +169,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       0,
     ),
-    q(
-      "For which kind of campaign is the full script usually needed?",
-      ["Email campaigns", "Transfer campaigns", "Native campaigns", "Google Ads campaigns"],
-      1,
-    ),
   ],
   classifying: [
     q(
@@ -265,16 +190,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "Ignore the script",
       ],
       1,
-    ),
-    q(
-      "Can you classify a campaign by relying only on its name, CTA, or advertising platform?",
-      [
-        "No — a submission may be incorrectly labeled, so understand the actual consumer journey",
-        "Yes, the campaign name is enough",
-        "Yes, the CTA is enough",
-        "Yes, the platform is enough",
-      ],
-      0,
     ),
   ],
   "evidence-standards": [
@@ -298,16 +213,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       2,
     ),
-    q(
-      "The evidence does not support a clear conclusion. What is the reviewer's rule?",
-      [
-        "Do not guess — put the submission on hold, document the exact uncertainty, and request clarification",
-        "Make your best guess and approve",
-        "Reject without explanation",
-        "Ask the publisher to resubmit the same evidence",
-      ],
-      0,
-    ),
   ],
   "inbound-journey": [
     q(
@@ -330,16 +235,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       3,
     ),
-    q(
-      "The routing process is unclear. What should you do?",
-      [
-        "Request clarification before approval",
-        "Approve and monitor",
-        "Review only the first consumer action",
-        "Classify it as Lead Generation",
-      ],
-      0,
-    ),
   ],
   "inbound-materials": [
     q(
@@ -356,16 +251,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "Ask QA to approve it",
       ],
       1,
-    ),
-    q(
-      "A publisher submits several versions and one is approved. What does that approval cover?",
-      [
-        "Every other variation automatically",
-        "All future versions",
-        "All versions from that publisher",
-        "Only the version reviewed — record which version it was",
-      ],
-      3,
     ),
   ],
   "cta-review": [
@@ -389,16 +274,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       2,
     ),
-    q(
-      "Why should a Send Message CTA not be treated as an inbound call CTA?",
-      [
-        "It costs more",
-        "It initiates a messaging journey rather than the approved call journey",
-        "It is not available on Meta",
-        "It opens a phone dialer",
-      ],
-      1,
-    ),
   ],
   "inbound-landing-page": [
     q(
@@ -420,16 +295,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "Reclassify it yourself and approve",
       ],
       0,
-    ),
-    q(
-      "What is the reviewer action for a landing page issue?",
-      [
-        "Tell the publisher the page is bad",
-        "Fix the page yourself",
-        "Identify the exact URL and the specific issue, and send the correction request through the AM",
-        "Wait for the buyer to notice",
-      ],
-      2,
     ),
   ],
   "phone-routing": [
@@ -475,16 +340,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       2,
     ),
-    q(
-      "When must a campaign not be presented as Inbound?",
-      [
-        "When its actual operating process involves an intermediary call center and a transfer",
-        "When it uses a phone number",
-        "When it runs on Meta",
-        "When the buyer is new",
-      ],
-      0,
-    ),
   ],
   "transfer-ads-pages": [
     q(
@@ -506,16 +361,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "Request the required language",
       ],
       3,
-    ),
-    q(
-      "Can a landing page be approved simply because it looks professional?",
-      [
-        "No — it must accurately explain the service and support the actual call journey",
-        "Yes",
-        "Yes, if the buyer has seen it",
-        "Yes, if it has a phone number",
-      ],
-      0,
     ),
   ],
   "transfer-scripts": [
@@ -539,16 +384,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       1,
     ),
-    q(
-      "Only a short summary of the script is provided, but the complete script is required. What is the rule?",
-      [
-        "Approve based on the summary",
-        "Approve if the advertisement is fine",
-        "Ask QA to write the script",
-        "Never approve a script based only on a short summary",
-      ],
-      3,
-    ),
   ],
   "consent-tracking": [
     q(
@@ -565,16 +400,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "That the buyer is paused",
       ],
       2,
-    ),
-    q(
-      "What does an expired or unavailable certificate record mean?",
-      [
-        "The evidence is valid",
-        "The evidence must be investigated, not assumed valid",
-        "The campaign is approved",
-        "The lead is fraudulent",
-      ],
-      1,
     ),
   ],
   "misfiled-inbound": [
@@ -598,16 +423,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       0,
     ),
-    q(
-      "What is the final rule of this section?",
-      [
-        "Trust the campaign label",
-        "Always follow the publisher's explanation",
-        "Always review what the publisher actually does, not just what the publisher claims the campaign is",
-        "Always approve Inbound campaigns first",
-      ],
-      2,
-    ),
   ],
   "wovo-inbound": [
     q(
@@ -619,16 +434,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       "In the Inbound submission workflow, who updates the status and communicates the final decision?",
       ["The publisher", "The buyer", "The QA team", "The Compliance Manager"],
       3,
-    ),
-    q(
-      "A publisher submits a transfer script under an Inbound campaign. What should you do?",
-      [
-        "Request clarification and correct classification before approval",
-        "Approve it as Inbound",
-        "Remove the script and approve",
-        "Send it to the buyer as Inbound",
-      ],
-      0,
     ),
   ],
   "wovo-transfer": [
@@ -647,16 +452,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ["Approve", "Request full script", "Request sample audio", "Request correct classification"],
       1,
     ),
-    q(
-      "A Transfer campaign has been submitted as Inbound. What is the required action?",
-      [
-        "Request an update",
-        "Request required implementation",
-        "Approve it",
-        "Request correct classification",
-      ],
-      3,
-    ),
   ],
   "lead-gen-basics": [
     q(
@@ -673,16 +468,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       "What does Lead Gen (Pay Per Click) focus on generating?",
       ["Phone calls", "Call recordings", "Clicks", "Transfers"],
       2,
-    ),
-    q(
-      "A publisher claims to run Facebook traffic. What does that mean for the review?",
-      [
-        "The campaign is running on Facebook",
-        "It does not automatically mean the campaign is running on Facebook; the actual advertising activity must be verified",
-        "No further evidence is needed",
-        "The buyer must approve Facebook first",
-      ],
-      1,
     ),
   ],
   "lead-gen-ads-pages": [
@@ -706,16 +491,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       0,
     ),
-    q(
-      "What does Figure 11 show?",
-      [
-        "An approved Lead Generation creative",
-        "A Meta preview link",
-        "A phone call script submitted as a Lead Generation creative, which is totally not allowed",
-        "A Google Ads dashboard",
-      ],
-      2,
-    ),
   ],
   "traffic-source": [
     q(
@@ -737,16 +512,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "Neither — they may be supporting materials but do not replace the preview Ad link",
       ],
       3,
-    ),
-    q(
-      "For email campaigns, what does the manual say about a dynamically displayed unsubscribe code?",
-      [
-        "It is not sufficient if the actual working unsubscribe URL cannot be verified",
-        "It is always sufficient",
-        "It replaces the sent email",
-        "It is not needed",
-      ],
-      0,
     ),
   ],
   "performance-quality": [
@@ -787,16 +552,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ["Escalate for investigation", "Request resubmission", "Request correction", "Approve"],
       0,
     ),
-    q(
-      "What is the final rule for Lead Gen approval?",
-      [
-        "Approve when the creative looks good",
-        "Approve when the landing page works",
-        "Never approve based only on the creative or landing page; the actual advertising source, campaign activity and supporting evidence must also be reviewed",
-        "Approve when the publisher asks twice",
-      ],
-      2,
-    ),
   ],
   "buyer-requirements": [
     q(
@@ -819,16 +574,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       3,
     ),
-    q(
-      "Which is a CarShield requirement?",
-      [
-        "Phone number must appear on all advertising materials",
-        "Avoid “$2 a day” claims",
-        "Collect publisher verification documents before onboarding",
-        "Review complete transfer scripts",
-      ],
-      0,
-    ),
   ],
   "changes-after-approval": [
     q(
@@ -845,16 +590,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       "After approval, a publisher adds “Get guaranteed approval with no questions asked.” What is needed?",
       ["Nothing", "Re-review required", "Only a note in Wovo", "A new campaign ID"],
       1,
-    ),
-    q(
-      "A material change is discovered after launch. What should you do?",
-      [
-        "Ignore it",
-        "Approve the change retroactively",
-        "Wait for a buyer complaint",
-        "Escalate it and follow the applicable pause or correction process",
-      ],
-      3,
     ),
   ],
   "creative-ownership": [
@@ -878,16 +613,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       2,
     ),
-    q(
-      "When a publisher uses a pre-approved creative bundle, what must the reviewer confirm about the creative?",
-      [
-        "That it is brand new",
-        "That it has not been modified",
-        "That it has a new logo",
-        "That it has a new claim",
-      ],
-      1,
-    ),
   ],
   "advertising-proof": [
     q(
@@ -904,16 +629,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "Ask the buyer to verify instead",
       ],
       0,
-    ),
-    q(
-      "What does the manual say about an ordinary Facebook post link or screenshot?",
-      [
-        "It replaces the Meta Live Ad link",
-        "It proves delivery",
-        "It is not a replacement for a Meta Live Ad link",
-        "It is all that is needed",
-      ],
-      2,
     ),
   ],
   "suspicious-traffic": [
@@ -937,16 +652,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       3,
     ),
-    q(
-      "What does high traffic volume indicate?",
-      [
-        "It does not automatically indicate good traffic quality",
-        "Good traffic quality",
-        "A compliant campaign",
-        "Buyer approval",
-      ],
-      0,
-    ),
   ],
   "fake-evidence": [
     q(
@@ -969,16 +674,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       1,
     ),
-    q(
-      "Should you immediately accuse a publisher of manipulating screenshots based on appearance alone?",
-      [
-        "Yes",
-        "Yes, if the AM agrees",
-        "Yes, after one warning",
-        "No — identify the inconsistency, request clarification and escalate when there is reasonable suspicion",
-      ],
-      3,
-    ),
   ],
   "post-approval": [
     q(
@@ -995,11 +690,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "Live verification is never required",
       ],
       2,
-    ),
-    q(
-      "Where required by internal policy, how often are Meta Live Ad campaign links obtained after approval?",
-      ["Daily", "Weekly", "Monthly", "Once a year"],
-      1,
     ),
   ],
   "buyer-complaints": [
@@ -1023,16 +713,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       0,
     ),
-    q(
-      "Which situation may require a campaign to be paused?",
-      [
-        "The publisher asks a question",
-        "The AM is on leave",
-        "The publisher uses an unapproved traffic source",
-        "A creative is approved",
-      ],
-      2,
-    ),
   ],
   documentation: [
     q(
@@ -1049,16 +729,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "Tracking requests, missing materials and follow-ups",
       ],
       3,
-    ),
-    q(
-      "What is the final rule of this section?",
-      [
-        "Every compliance decision should be traceable",
-        "Every submission should be approved within a day",
-        "Every publisher should be escalated",
-        "Every buyer should review every creative",
-      ],
-      0,
     ),
   ],
   "case-studies": [
@@ -1082,16 +752,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       1,
     ),
-    q(
-      "Case 5: a buyer reports poor traffic quality. What is the decision?",
-      [
-        "Ignore the report",
-        "Approve more creatives",
-        "Wait for a second complaint",
-        "Escalate the issue and pause the affected source or buyer line when required",
-      ],
-      3,
-    ),
   ],
   "daily-responsibilities": [
     q(
@@ -1114,16 +774,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       ],
       2,
     ),
-    q(
-      "What is the key lesson of this section?",
-      [
-        "Good compliance work is just approving or rejecting creatives",
-        "Good compliance work requires accurate reviews, timely follow-ups and clear records",
-        "Good compliance work means approving quickly",
-        "Good compliance work means rejecting when unsure",
-      ],
-      1,
-    ),
   ],
   "final-checklist": [
     q(
@@ -1145,16 +795,6 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "The Compliance Manager",
       ],
       0,
-    ),
-    q(
-      "Important information is missing. What does the Final Reminder say to do?",
-      [
-        "Guess and approve",
-        "Guess and reject",
-        "Do not guess — request clarification, document the issue and follow the correct approval process",
-        "Wait without documenting",
-      ],
-      2,
     ),
   ],
 };
