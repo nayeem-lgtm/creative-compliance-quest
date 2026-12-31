@@ -10,6 +10,27 @@ type Props = { markdown: string; figures: Record<string, string> };
 /** Shows one step of the manual: its text, tables and pictures. Pictures open larger when pressed. */
 export function SopContent({ markdown, figures }: Props) {
   const [zoomed, setZoomed] = useState<{ src: string; alt: string } | null>(null);
+  // Break only at existing topic headings; keep every source character and picture.
+  const sections = useMemo(() => {
+    const chunks = markdown.split(/(?=^#{2,3} )/m);
+    const result: string[] = [];
+    let pending = "";
+    for (const chunk of chunks) {
+      if (!chunk.trim()) {
+        pending += chunk;
+        continue;
+      }
+      const section = pending + chunk;
+      if (section.split("\n").every((line) => !line.trim() || /^#{1,6} /.test(line))) {
+        pending = section;
+      } else {
+        result.push(section);
+        pending = "";
+      }
+    }
+    if (pending) result.push(pending);
+    return result;
+  }, [markdown]);
 
   // Kept stable between renders so pictures are not reloaded each time the page updates.
   const components = useMemo<Components>(
@@ -50,14 +71,18 @@ export function SopContent({ markdown, figures }: Props) {
 
   return (
     <>
-      <div className="sop-prose">
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
-          rehypePlugins={[rehypeRaw]}
-          components={components}
-        >
-          {markdown}
-        </ReactMarkdown>
+      <div className="space-y-4">
+        {sections.map((section, index) => (
+          <section key={index} className="sop-prose rounded-xl border border-border bg-card p-4 sm:p-6">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              rehypePlugins={[rehypeRaw]}
+              components={components}
+            >
+              {section}
+            </ReactMarkdown>
+          </section>
+        ))}
       </div>
 
       <Dialog open={zoomed !== null} onOpenChange={(open) => !open && setZoomed(null)}>

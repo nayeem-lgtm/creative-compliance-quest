@@ -47,7 +47,7 @@ export function StepQuiz({ stepId, questions, passed, onPass }: Props) {
           const isWrong = !passed && wrong?.includes(qi) === true;
           return (
             <fieldset key={question.question} data-testid={`question-${qi + 1}`}>
-              <legend className="font-semibold leading-snug">
+              <legend className="text-sm font-semibold leading-relaxed">
                 <span className="mr-2 text-primary">{qi + 1}.</span>
                 {question.question}
               </legend>

@@ -90,7 +90,7 @@ function StepPage() {
           <p className="text-xs font-semibold uppercase tracking-wider text-primary">
             {program.source} · Internal training
           </p>
-          <h1 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+          <h1 className="mt-1 text-lg font-bold tracking-tight sm:text-xl">
             Step {index + 1} of {ids.length}: {step.title}
           </h1>
         </div>
@@ -122,7 +122,7 @@ function StepPage() {
         </div>
       ) : (
         <>
-          <article className="mt-6 rounded-2xl border border-border bg-card p-5 sm:p-8">
+          <article className="mt-6" aria-label="Training manual">
             <SopContent markdown={markdown} figures={program.figures} />
           </article>
 
