@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Lock, PartyPopper } from "lucide-react";
+import { ArrowLeft, ArrowRight, FlaskConical, Lock, PartyPopper } from "lucide-react";
 
 import { SopContent } from "@/components/sop-content";
 import { StepQuiz } from "@/components/step-quiz";
@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { getProgram } from "@/content/programs";
 import { useTrainingProgress } from "@/hooks/use-training-progress";
+import { isPreviewHost } from "@/lib/preview-host";
 import { completedCount, isStepUnlocked, nextStepId } from "@/lib/training-progress";
 
 export const Route = createFileRoute("/training/$program/$step")({
@@ -74,6 +75,8 @@ function StepPage() {
   const resumeAt = nextStepId(ids, completed);
   const questions = program.quizzes[step.id] ?? [];
   const done = completedCount(ids, completed);
+  // Testing shortcut: shown in the editor preview only, never on the published site.
+  const canSkip = ready && !passed && isPreviewHost(window.location.hostname);
 
   return (
     <div className="mx-auto w-full max-w-4xl">
@@ -135,6 +138,18 @@ function StepPage() {
               onPass={() => completeStep(step.id)}
             />
           </div>
+
+          {canSkip && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border px-5 py-4">
+              <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                <FlaskConical className="h-4 w-4 shrink-0" />
+                Testing only — this shortcut is not shown on the published site.
+              </p>
+              <Button variant="outline" onClick={() => completeStep(step.id)}>
+                Skip quiz
+              </Button>
+            </div>
+          )}
 
           {passed && !next && (
             <div className="mt-6 rounded-2xl border border-primary/40 bg-accent p-6 text-center">
