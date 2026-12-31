@@ -33,7 +33,7 @@ export type TrainingProgram = {
 export const creativeCompliance: TrainingProgram = {
   id: "creative-compliance",
   department: "Creative Compliance",
-  title: "Standard Operating Procedure & Employee Training Manual",
+  title: "Creative Compliance SOP & Training Manual",
   summary:
     "Operational procedures, review standards, evidence requirements and practical examples for employee onboarding and daily review.",
   source: "RAY ADVERTISING / CREATIVE COMPLIANCE",
